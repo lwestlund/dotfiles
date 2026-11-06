@@ -23,6 +23,8 @@ return {
       },
     },
     opts = {
+      treesitter_diff_highlight = true,
+      word_diff_highlight = true,
       graph_style = "kitty",
       remember_settings = false,
       kind = "tab",
