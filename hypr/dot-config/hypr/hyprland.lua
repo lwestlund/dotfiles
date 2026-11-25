@@ -108,7 +108,6 @@ hl.config({
   dwindle = {
     preserve_split = true, -- You probably want this
     force_split = 2,
-    special_scale_factor = 0.9,
   },
   general = {
     gaps_in = 4,
@@ -365,4 +364,10 @@ hl.window_rule({
 
   move = "20 monitor_h-120",
   float = true,
+})
+
+hl.workspace_rule({
+  workspace = "special:magic",
+  gaps_in = 50,
+  gaps_out = 100,
 })
