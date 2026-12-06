@@ -1,48 +1,48 @@
 [user]
-	name = Love Westlund
-	email = love.westlund@proton.me
-	signingkey = ~/.ssh/id_ed25519.pub
+  name = Love Westlund
+  email = love.westlund@proton.me
+  signingkey = ~/.ssh/id_ed25519.pub
 
 [github]
-	user = lwestlund
+  user = lwestlund
 
 [branch]
-	sort = -committerdate
+  sort = -committerdate
 
 [column]
-	ui = auto
+  ui = auto
 
 [commit]
-	gpgSign = true
+  gpgSign = true
 
 [core]
 
 [gpg]
-	format = ssh
+  format = ssh
 
 [init]
-	defaultBranch = main
+  defaultBranch = main
 
 [pull]
-	ff = only
-	rebase = true
+  ff = only
+  rebase = true
 
 [push]
-	default = current
+  default = current
 
 [rerere]
-	enabled = true
+  enabled = true
 
 [alias]
-	log1 = log --graph --format='format:%C(yellow)%h%C(reset) %C(cyan)(%cr)%C(reset) %s %C(dim white) - %aN %C(green)%d'
-	log2 = log --graph --format='format:%C(bold blue)%h%C(reset) - %C(bold cyan)%aD%C(reset) %C(bold green)(%ar)%C(reset)%C(bold yellow)%d%C(reset)%n''          %C(white)%s%C(reset)%n          %C(dim white)- %an%C(reset)'
-	log3 = log --graph --format='format:%C(bold blue)%h%C(reset) - %C(bold cyan)%aD%C(reset) %C(bold green)(%ar)%C(reset) %C(bold cyan)(committed: %cD)%C(reset) %C(bold yellow)%d%C(reset)%n''          %C(white)%s%C(reset)%n''          %C(dim white)- %an <%ae> %C(reset) %C(dim white)(committer: %cn <%ce>)%C(reset)'
-	adog = log --all --decorate --oneline --graph
-	adogs = log --all --decorate --oneline --graph --stat
-	clone-for-worktrees = "!sh ~/.config/git/clone-for-worktrees"
+  log1 = log --graph --format='format:%C(yellow)%h%C(reset) %C(cyan)(%cr)%C(reset) %s %C(dim white) - %aN %C(green)%d'
+  log2 = log --graph --format='format:%C(bold blue)%h%C(reset) - %C(bold cyan)%aD%C(reset) %C(bold green)(%ar)%C(reset)%C(bold yellow)%d%C(reset)%n''          %C(white)%s%C(reset)%n          %C(dim white)- %an%C(reset)'
+  log3 = log --graph --format='format:%C(bold blue)%h%C(reset) - %C(bold cyan)%aD%C(reset) %C(bold green)(%ar)%C(reset) %C(bold cyan)(committed: %cD)%C(reset) %C(bold yellow)%d%C(reset)%n''          %C(white)%s%C(reset)%n''          %C(dim white)- %an <%ae> %C(reset) %C(dim white)(committer: %cn <%ce>)%C(reset)'
+  adog = log --all --decorate --oneline --graph
+  adogs = log --all --decorate --oneline --graph --stat
+  clone-for-worktrees = "!sh ~/.config/git/clone-for-worktrees"
 
 [gui]
-	fontdiff = -family \"JetBrainsMono NF\" -size 10 -weight normal -slant roman -underline 0 -overstrike 0
+  fontdiff = -family \"JetBrainsMono NF\" -size 10 -weight normal -slant roman -underline 0 -overstrike 0
 
 [includeIf "gitdir:~/work/"]
-	path = "~/work/gitconfig_include"
+  path = "~/work/gitconfig_include"
