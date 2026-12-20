@@ -366,6 +366,32 @@ hl.window_rule({
   float = true,
 })
 
+hl.on("window.title", function(w)
+  if string.find(w.title, "Extension: (Bitwarden Password Manager)", nil, true) then
+    local monitor = hl.get_active_monitor()
+    if monitor == nil then
+      return
+    end
+
+    local win_size = {
+      width = monitor.width * 0.3,
+      height = monitor.height * 0.5,
+    }
+
+    hl.dispatch(hl.dsp.window.float({
+      action = "enable",
+      window = w,
+    }))
+    hl.dispatch(hl.dsp.window.resize({
+      x = win_size.width,
+      y = win_size.height,
+      relative = false,
+      window = w,
+    }))
+    hl.dispatch(hl.dsp.window.center({ window = w }))
+  end
+end)
+
 hl.workspace_rule({
   workspace = "special:magic",
   gaps_in = 50,
