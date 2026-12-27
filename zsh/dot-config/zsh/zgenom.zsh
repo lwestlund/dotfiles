@@ -10,7 +10,7 @@ if ! zgenom saved; then
     print "Creating a zgenom save"
     zgenom load hlissner/zsh-autopair autopair.zsh
     zgenom load zsh-users/zsh-history-substring-search
-    [ -z "$SSH_CONNECTION" ] && zgenom load zdharma-continuum/fast-syntax-highlighting
+    zgenom load zdharma-continuum/fast-syntax-highlighting
     zgenom save
 fi
 
