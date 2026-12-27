@@ -41,6 +41,8 @@ if [[ $TERM != dumb ]]; then
     if [[ -n ${missing_source_files} ]]; then
         echo "missing source files: ${(j:, :)missing_source_files}"
     fi
+fi
 
+if command -v direnv >/dev/null; then
     eval "$(direnv hook zsh)"
 fi
