@@ -16,7 +16,4 @@ fi
 
 autoload -Uz compinit && compinit -d $ZGEN_CUSTOM_COMPDUMP
 
-# TODO: Is this run twice?
-autopair-init
-
 eval "$(zoxide init zsh)"
