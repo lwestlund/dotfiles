@@ -35,7 +35,7 @@ zstyle ':completion:*' matcher-list \
 # if the word already contains wildcards.
 zstyle ':completion:*:match:*' match-original only
 # _complete-extended
-zstyle ':complettion:*:complete-extended:*' matcher 'r:[._-]=* r:|=*'  # Treat special char c as *c for completion.
+zstyle ':completion:*:complete-extended:*' matcher 'r:|[._-]=** r:|=*'  # Expand for example f*b*b to foo*bar*baz for * in [._-]
 # _approximate
 zstyle ':completion:*:approximate:*' max-errors 1 numeric   # Allow only a single error
 
