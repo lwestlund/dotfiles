@@ -8,8 +8,8 @@ if [[ $TERM != dumb ]]; then
         export FZF_DEFAULT_OPTS="--height 40% --layout reverse"
     fi
 
-    source $ZDOTDIR/zgenom.zsh
     source $ZDOTDIR/completion.zsh
+    source $ZDOTDIR/zgenom.zsh
     source $ZDOTDIR/aliases.zsh
     source $ZDOTDIR/keybinds.zsh
     source $ZDOTDIR/prompt.zsh
