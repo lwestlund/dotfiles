@@ -30,7 +30,7 @@ bindkey -M visual S add-surround
 
 # Open current prompt in external editor
 autoload -Uz edit-command-line; zle -N edit-command-line
-bindkey '^E' edit-command-line
+bindkey '^g' edit-command-line
 
 bindkey -M viins '^j' history-substring-search-down
 bindkey -M viins '^k' history-substring-search-up
@@ -39,7 +39,6 @@ bindkey -M viins '^u' backward-kill-line
 bindkey -M viins '^w' backward-kill-word
 bindkey -M viins '^b' backward-word
 bindkey -M viins '^f' forward-word
-bindkey -M viins '^g' push-line-or-edit
 bindkey -M viins '^a' beginning-of-line
 bindkey -M viins '^e' end-of-line
 bindkey -M viins '^d' push-line-or-edit
