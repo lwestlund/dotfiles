@@ -37,6 +37,10 @@ if command -v zoxide >/dev/null; then
   alias cd="z"
 fi
 
+if [[ "$TERM" == "xterm-ghostty" ]]; then
+  alias ssh='ghostty +ssh --'
+fi
+
 if command -v sshpass >/dev/null && command -v secret-tool >/dev/null; then
   # Run a command with the CM password from the keyring. Store it with:
   #   secret-tool store --label='CM ssh dev password' service cm-ssh
