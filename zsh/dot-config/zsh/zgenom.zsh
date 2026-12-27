@@ -3,6 +3,7 @@ ZGEN_SRC="$ZGEN_DIR/zgenom.zsh"
 
 [ -d "$ZGEN_DIR" ] || git clone https://github.com/jandamm/zgenom "$ZGEN_DIR"
 ZGEN_CUSTOM_COMPDUMP=$ZSH_CACHE/zcompdump
+ZGEN_AUTOLOAD_COMPINIT=0 # We run compinit ourselves to track changes better.
 source $ZGEN_SRC
 zgenom autoupdate --background
 if ! zgenom saved; then
@@ -12,6 +13,8 @@ if ! zgenom saved; then
     [ -z "$SSH_CONNECTION" ] && zgenom load zdharma-continuum/fast-syntax-highlighting
     zgenom save
 fi
+
+autoload -Uz compinit && compinit -d $ZGEN_CUSTOM_COMPDUMP
 
 # TODO: Is this run twice?
 autopair-init
