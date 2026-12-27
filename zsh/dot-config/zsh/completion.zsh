@@ -14,8 +14,7 @@ unsetopt MENU_COMPLETE      # Do not automatically insert the first menu item to
 zstyle ':completion::complete:*' use-cache on
 zstyle ':completion::complete:*' cache-path "$ZSH_CACHE/zcompcache"
 
-zstyle ':completion:*' completer _complete _match _complete:-extended
-    _approximate
+zstyle ':completion:*' completer _complete _match _complete:-extended _approximate
 
 # _complete
 #   First, try to complete without changing anything.
