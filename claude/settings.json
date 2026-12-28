@@ -1,0 +1,37 @@
+{
+  "attribution": {
+    "commit": "Co-Authored-By: AI",
+    "pr": "Generated with the help of AI"
+  },
+  "permissions": {
+    "deny": [
+      "Artifact",
+      "ArtifactCheck",
+      "ArtifactComments",
+      "ArtifactData",
+      "DesignSync",
+      "ScheduleWakeup",
+      "SendFeedback",
+      "ShareOnboardingGuide",
+      "Workflow"
+    ]
+  },
+  "model": "opus[1m]",
+  "worktree": {
+    "baseRef": "fresh"
+  },
+  "enableArtifact": false,
+  "statusLine": {
+    "type": "command",
+    "command": "bash \"$HOME/.claude/statusline.sh\""
+  },
+  "enabledPlugins": {
+    "pyright-lsp@claude-plugins-official": true,
+    "rust-analyzer-lsp@claude-plugins-official": true,
+    "mattpocock-skills@claude-plugins-official": true
+  },
+  "effortLevel": "medium",
+  "tui": "fullscreen",
+  "theme": "dark",
+  "autoMemoryEnabled": false
+}
