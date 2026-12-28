@@ -30,3 +30,4 @@ gh extension list | grep -q 'github/gh-stack' ||
 
 [settings]
 dotfiles.root = "~/git/dotfiles"
+history.enabled = false
