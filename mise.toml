@@ -21,6 +21,10 @@ gh extension list | grep -q 'github/gh-stack' ||
 
 [[ -d ~/.claude/skills/gh-stack ]] ||
     gh skill install github/gh-stack gh-stack --agent claude-code --scope user
+
+# Chasm is not available in any installer and also updates itself once installed.
+[[ -x ~/.local/lib/chasm/chasm ]] ||
+    curl -fsSL https://raw.githubusercontent.com/raine/chasm/main/install.sh | bash
 '''
 
 [settings]
