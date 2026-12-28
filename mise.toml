@@ -3,6 +3,7 @@
 "pacman:jq" = "latest"
 
 [dotfiles]
+"~/.config/chasm" = "chasm"
 
 [dotfile_groups.claude]
 target = "~/.claude"

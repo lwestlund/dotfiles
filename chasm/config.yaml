@@ -1,0 +1,7 @@
+ui:
+  theme: doom-one
+  text_size: 16
+  spinner_color: purple
+terminal:
+  theme: ghostty
+  font_size: 13
