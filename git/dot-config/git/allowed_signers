@@ -1,0 +1,18 @@
+# SSH keys that git trusts when verifying commit signatures.
+# Used by gpg.ssh.allowedSignersFile in ./config, see ALLOWED SIGNERS
+# in `man ssh-keygen`.
+#
+# Format: <email>[,<email>...] namespaces="git" <contents of the .pub file>
+#
+# To add the key of a machine, run:
+#
+#   echo "$(git config user.email) namespaces=\"git\" $(cat ~/.ssh/my_key.pub)" >> ~/.config/git/allowed_signers
+#
+# Check that it works, on a commit signed with that key:
+#
+#   git log --show-signature -1 <commit>
+#
+# Remember to keep the lines of old keys, otherwise commits signed with
+# them no longer verify.
+
+love.westlund@proton.me,love.westlund@airahome.com namespaces="git" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMWcVSoJA9jlEP3kTZiMSMHjiJd/oPccs6ln3TW074yO toaster
