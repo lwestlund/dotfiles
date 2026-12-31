@@ -146,21 +146,6 @@ dev-cpp() {
     install-pkg "${packages[@]}"
 }
 
-dev-python() {
-    log "Installing dev python"
-
-    packages=(
-        pyright
-        python
-        python-pip
-        python-ruff
-        python-uv
-    )
-    install-pkg "${packages[@]}"
-
-    install-pkg-aur python-grip
-}
-
 dev-shell() {
     log "Installing dev shell"
     packages=(
@@ -417,7 +402,6 @@ work() {
         audio
         bluetooth --rfkill-unblock
         chat
-        dev-python
         dev-shell
         dev-yaml
         fonts
@@ -447,7 +431,6 @@ work() {
         audio
         bluetooth
         chat
-        dev-python
         dev-shell
         dev-yaml
         fonts
