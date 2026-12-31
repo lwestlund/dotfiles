@@ -249,11 +249,6 @@ pkg-darktable() {
     install-pkg darktable
 }
 
-pkg-direnv() {
-    install-pkg direnv
-    stow direnv
-}
-
 pkg-docker() {
     packages=(
         docker
@@ -467,7 +462,6 @@ work() {
         pacman-extra
         pkg-calibre
         pkg-darktable
-        pkg-direnv
         pkg-docker
         pkg-emacs
         pkg-git
@@ -502,7 +496,6 @@ work() {
         fonts
         pacman-extra
         pkg-brightnessctl
-        pkg-direnv
         pkg-docker
         pkg-emacs
         pkg-fprintd

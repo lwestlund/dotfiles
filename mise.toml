@@ -1,11 +1,13 @@
 [bootstrap.packages]
 "pacman:bat" = "latest"
+"pacman:direnv" = "latest"
 "pacman:github-cli" = "latest"
 "pacman:jq" = "latest"
 
 [dotfiles]
 "~/.config/bat" = "bat"
 "~/.config/chasm" = "chasm"
+"~/.config/direnv" = "direnv"
 
 [dotfile_groups.claude]
 target = "~/.claude"
