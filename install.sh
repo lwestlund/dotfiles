@@ -161,19 +161,6 @@ dev-python() {
     install-pkg-aur python-grip
 }
 
-dev-rust() {
-    log "Installing dev rust"
-    packages=(
-        rustup  # Rust toolchain installer
-        sccache # Shared compiler cache
-        cargo-binstall
-        cargo-deny
-        cargo-expand
-        cargo-machete
-    )
-    install-pkg "${packages[@]}"
-}
-
 dev-shell() {
     log "Installing dev shell"
     packages=(
@@ -431,7 +418,6 @@ work() {
         bluetooth --rfkill-unblock
         chat
         dev-python
-        dev-rust
         dev-shell
         dev-yaml
         fonts
@@ -462,7 +448,6 @@ work() {
         bluetooth
         chat
         dev-python
-        dev-rust
         dev-shell
         dev-yaml
         fonts

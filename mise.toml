@@ -1,5 +1,6 @@
 [bootstrap.packages]
 "pacman:bat" = "latest"
+"pacman:cargo-binstall" = "latest"
 "pacman:direnv" = "latest"
 "pacman:git" = "latest"
 "pacman:git-delta" = "latest"
@@ -7,6 +8,8 @@
 "pacman:jq" = "latest"
 "pacman:kitty" = "latest"
 "pacman:neovim" = "latest"
+"pacman:rustup" = "latest"
+"pacman:sccache" = "latest"
 "pacman:starship" = "latest"
 
 [dotfiles]
