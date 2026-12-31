@@ -8,12 +8,12 @@ vim.g.trouble_lualine = false
 
 vim.g.lazyvim_lua_lsp = "emmylua_ls"
 
-local opt = vim.opt
+local o = vim.o
 
-opt.number = false
-opt.relativenumber = false
+o.number = false
+o.relativenumber = false
 
-opt.laststatus = 2
+o.laststatus = 2
 
 -- Custom tab line to show directory name
 function _G.MyTabLine()
@@ -69,4 +69,4 @@ function _G.MyTabLine()
   return s
 end
 
-opt.tabline = "%!v:lua.MyTabLine()"
+o.tabline = "%!v:lua.MyTabLine()"
