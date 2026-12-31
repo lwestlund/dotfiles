@@ -326,11 +326,6 @@ pkg-hyprland() {
     systemctl --user enable --now hyprpolkitagent.service
 }
 
-pkg-kitty() {
-    install-pkg kitty
-    stow kitty
-}
-
 pkg-neovim() {
     install-pkg neovim
     stow nvim
@@ -462,7 +457,6 @@ work() {
         pkg-git
         pkg-ghostty
         pkg-hyprland
-        pkg-kitty
         pkg-neovim
         pkg-networkmanager
         pkg-openssh
@@ -496,7 +490,6 @@ work() {
         pkg-git
         pkg-ghostty
         pkg-hyprland
-        pkg-kitty
         pkg-neovim
         pkg-networkmanager --applet
         pkg-openssh
