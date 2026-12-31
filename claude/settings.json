@@ -31,6 +31,6 @@
   },
   "effortLevel": "medium",
   "tui": "fullscreen",
-  "theme": "dark",
-  "autoMemoryEnabled": false
+  "autoMemoryEnabled": false,
+  "theme": "dark"
 }
