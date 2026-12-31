@@ -3,11 +3,13 @@
 "pacman:direnv" = "latest"
 "pacman:github-cli" = "latest"
 "pacman:jq" = "latest"
+"pacman:starship" = "latest"
 
 [dotfiles]
 "~/.config/bat" = "bat"
 "~/.config/chasm" = "chasm"
 "~/.config/direnv" = "direnv"
+"~/.config/starship.toml" = "starship.toml"
 
 [dotfile_groups.claude]
 target = "~/.claude"
