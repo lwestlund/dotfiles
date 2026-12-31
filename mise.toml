@@ -6,6 +6,7 @@
 "pacman:github-cli" = "latest"
 "pacman:jq" = "latest"
 "pacman:kitty" = "latest"
+"pacman:neovim" = "latest"
 "pacman:starship" = "latest"
 
 [dotfiles]
@@ -14,6 +15,7 @@
 "~/.config/direnv" = "direnv"
 "~/.config/git" = "git"
 "~/.config/kitty" = "kitty"
+"~/.config/nvim" = "nvim"
 "~/.config/starship.toml" = "starship.toml"
 
 [dotfile_groups.claude]

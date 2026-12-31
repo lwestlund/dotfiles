@@ -317,11 +317,6 @@ pkg-hyprland() {
     systemctl --user enable --now hyprpolkitagent.service
 }
 
-pkg-neovim() {
-    install-pkg neovim
-    stow nvim
-}
-
 pkg-networkmanager() {
     packages=(
         networkmanager
@@ -447,7 +442,6 @@ work() {
         pkg-emacs
         pkg-ghostty
         pkg-hyprland
-        pkg-neovim
         pkg-networkmanager
         pkg-openssh
         pkg-pipewire-libcamera
@@ -479,7 +473,6 @@ work() {
         pkg-fprintd
         pkg-ghostty
         pkg-hyprland
-        pkg-neovim
         pkg-networkmanager --applet
         pkg-openssh
         pkg-spotify
