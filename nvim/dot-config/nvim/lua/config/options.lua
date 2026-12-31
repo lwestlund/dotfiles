@@ -6,6 +6,8 @@
 -- TODO: Move trouble config to it's own file.
 vim.g.trouble_lualine = false
 
+vim.g.lazyvim_lua_lsp = "emmylua_ls"
+
 local opt = vim.opt
 
 opt.number = false
