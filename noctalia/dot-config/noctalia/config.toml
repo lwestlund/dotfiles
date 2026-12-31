@@ -1,6 +1,6 @@
 [include]
 autoload = false
-files = []
+files = ["profiles/${HOSTNAME}.toml"]
 
 [bar.default]
 position = "bottom"
