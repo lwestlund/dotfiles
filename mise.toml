@@ -1,8 +1,10 @@
 [bootstrap.packages]
+"pacman:bat" = "latest"
 "pacman:github-cli" = "latest"
 "pacman:jq" = "latest"
 
 [dotfiles]
+"~/.config/bat" = "bat"
 "~/.config/chasm" = "chasm"
 
 [dotfile_groups.claude]

@@ -237,11 +237,6 @@ pkg-alacritty() {
     stow alacritty
 }
 
-pkg-bat() {
-    install-pkg bat
-    stow bat
-}
-
 pkg-brightnessctl() {
     install-pkg brightnessctl
 }
@@ -470,7 +465,6 @@ work() {
         dev-yaml
         fonts
         pacman-extra
-        pkg-bat
         pkg-calibre
         pkg-darktable
         pkg-direnv
@@ -507,7 +501,6 @@ work() {
         dev-yaml
         fonts
         pacman-extra
-        pkg-bat
         pkg-brightnessctl
         pkg-direnv
         pkg-docker
