@@ -16,7 +16,6 @@
       "Workflow"
     ]
   },
-  "model": "opus[1m]",
   "worktree": {
     "baseRef": "fresh"
   },
