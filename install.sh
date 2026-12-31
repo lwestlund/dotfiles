@@ -285,15 +285,6 @@ pkg-ghostty() {
     systemctl --user enable --now app-com.mitchellh.ghostty.service
 }
 
-pkg-git() {
-    packages=(
-        git
-        git-delta
-    )
-    install-pkg "${packages[@]}"
-    stow git
-}
-
 pkg-hyprland() {
     packages=(
         hyprland # The thing that we are all here for
@@ -454,7 +445,6 @@ work() {
         pkg-darktable
         pkg-docker
         pkg-emacs
-        pkg-git
         pkg-ghostty
         pkg-hyprland
         pkg-neovim
@@ -487,7 +477,6 @@ work() {
         pkg-docker
         pkg-emacs
         pkg-fprintd
-        pkg-git
         pkg-ghostty
         pkg-hyprland
         pkg-neovim

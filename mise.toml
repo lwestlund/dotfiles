@@ -1,6 +1,8 @@
 [bootstrap.packages]
 "pacman:bat" = "latest"
 "pacman:direnv" = "latest"
+"pacman:git" = "latest"
+"pacman:git-delta" = "latest"
 "pacman:github-cli" = "latest"
 "pacman:jq" = "latest"
 "pacman:kitty" = "latest"
@@ -10,6 +12,7 @@
 "~/.config/bat" = "bat"
 "~/.config/chasm" = "chasm"
 "~/.config/direnv" = "direnv"
+"~/.config/git" = "git"
 "~/.config/kitty" = "kitty"
 "~/.config/starship.toml" = "starship.toml"
 
