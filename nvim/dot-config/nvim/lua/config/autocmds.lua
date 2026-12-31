@@ -19,3 +19,11 @@ vim.api.nvim_create_autocmd("BufDelete", {
     end)
   end,
 })
+
+-- rust-analyzer's string token has higher priority than treesitter and would
+-- paint over the SQL injected by `queries/rust/injections.scm`.
+local function clear_rust_lsp_string_hl()
+  vim.api.nvim_set_hl(0, "@lsp.type.string.rust", {})
+end
+clear_rust_lsp_string_hl()
+vim.api.nvim_create_autocmd("ColorScheme", { callback = clear_rust_lsp_string_hl })
