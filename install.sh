@@ -61,19 +61,6 @@ install-stow() {
 }
 install-stow
 
-install-pkg-aur() {
-    if ! command -v paru >/dev/null; then
-        sudo pacman -S --needed --noconfirm git base-devel
-        git clone https://aur.archlinux.org/paru.git /tmp/paru
-        (
-            cd /tmp/paru/ || exit
-            makepkg -si
-        )
-    fi
-
-    paru -S --needed "$@"
-}
-
 audio() {
     log "Installing audio"
     packages=(
@@ -83,11 +70,6 @@ audio() {
         wireplumber    # Pipewire session/policy manager (think Pipewire interface)
     )
     install-pkg "${packages[@]}"
-
-    packages_aur=(
-        pwvucontrol # Volume control applet for Pipewire
-    )
-    install-pkg-aur "${packages_aur[@]}"
 
     case "$host" in
     "burken")
@@ -195,10 +177,6 @@ pkg-brightnessctl() {
     install-pkg brightnessctl
 }
 
-pkg-calibre() {
-    install-pkg calibre
-}
-
 pkg-darktable() {
     install-pkg darktable
 }
@@ -211,8 +189,6 @@ pkg-docker() {
     )
     install-pkg "${packages[@]}"
     sudo usermod -aG docker "$(whoami)"
-
-    install-pkg-aur dockerfmt
 }
 
 pkg-emacs() {
@@ -250,11 +226,6 @@ pkg-hyprland() {
         wl-clipboard # Capture to clipboard
     )
     install-pkg "${packages[@]}"
-    packages_aur=(
-        hyprdynamicmonitors-bin # Dynamic monitor configuration. hypridle                # Remembers to lock your computer when you don't
-        noctalia                # Desktop shell
-    )
-    install-pkg-aur "${packages_aur[@]}"
     stow hypr
     stow hyprdynamicmonitors
     stow noctalia
@@ -305,18 +276,6 @@ pkg-wireshark() {
     sudo usermod -aG wireshark "$(whoami)"
 }
 
-work() {
-    packages=(
-        jq
-    )
-    install-pkg "${packages[@]}"
-
-    packages=(
-        slack-desktop-wayland
-    )
-    install-pkg-aur "${packages[@]}"
-}
-
 (
     cd "$repo"
 
@@ -327,7 +286,6 @@ work() {
         dev-shell
         dev-yaml
         pacman-extra
-        pkg-calibre
         pkg-darktable
         pkg-docker
         pkg-emacs
@@ -335,7 +293,6 @@ work() {
         pkg-networkmanager
         pkg-pipewire-libcamera
         pkg-steam
-        work
     elif [[ $host == "toaster" ]]; then
         if [[ $(lscpu | grep "Vendor ID") =~ GenuineIntel ]]; then
             intel-cpu
@@ -357,7 +314,6 @@ work() {
         pkg-hyprland
         pkg-networkmanager --applet
         pkg-wireshark
-        work
     fi
 )
 
