@@ -366,6 +366,14 @@ hl.window_rule({
   float = true,
 })
 
+hl.window_rule({
+  -- Slack asks for HDR in fullscreen, and the monitor flickers when it switches.
+  name = "slack-no-auto-hdr",
+  match = { class = "^[Ss]lack$" },
+
+  no_auto_hdr = true,
+})
+
 hl.on("window.title", function(w)
   if string.find(w.title, "Extension: (Bitwarden Password Manager)", nil, true) then
     local monitor = hl.get_active_monitor()
