@@ -175,8 +175,6 @@ fonts() {
         ttf-nerd-fonts-symbols-mono
     )
     install-pkg "${packages[@]}"
-
-    install-pkg-aur otf-san-francisco
 }
 
 intel-cpu() {

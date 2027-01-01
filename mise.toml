@@ -13,6 +13,7 @@
 "pacman:git-delta" = "latest"
 "pacman:github-cli" = "latest"
 "pacman:htop" = "latest"
+"pacman:inter-font" = "latest"
 "pacman:jq" = "latest"
 "pacman:just" = "latest"
 "pacman:kitty" = "latest"

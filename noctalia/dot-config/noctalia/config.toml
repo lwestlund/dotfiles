@@ -44,7 +44,7 @@ transition = ["crt"]
 transition_duration = 1200
 
 [shell]
-font_family = "SF Pro Text"
+font_family = "Inter"
 settings_show_advanced = true
 
     [shell.mpris]
