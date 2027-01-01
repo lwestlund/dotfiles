@@ -161,22 +161,6 @@ dev-yaml() {
     install-pkg yaml-language-server
 }
 
-fonts() {
-    log "Installing fonts"
-
-    packages=(
-        noto-fonts
-        noto-fonts-emoji # How else would you be able to write 🔥?
-        ttf-jetbrains-mono-nerd
-        ttf-font-awesome
-        ttf-iosevka-nerd
-        ttf-lato
-        ttf-liberation
-        ttf-nerd-fonts-symbols-mono
-    )
-    install-pkg "${packages[@]}"
-}
-
 intel-cpu() {
     log "Configuring for Intel CPU"
     packages=(
@@ -367,7 +351,6 @@ work() {
         chat
         dev-shell
         dev-yaml
-        fonts
         pacman-extra
         pkg-calibre
         pkg-darktable
@@ -395,7 +378,6 @@ work() {
         chat
         dev-shell
         dev-yaml
-        fonts
         pacman-extra
         pkg-brightnessctl
         pkg-docker
