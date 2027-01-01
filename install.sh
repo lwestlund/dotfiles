@@ -31,6 +31,17 @@ log() {
     echo -e ${opts[@]} "${LIGHT_BLUE}>>${NC}" "$@"
 }
 
+case "$host" in
+"burken")
+    if grep -qs '^env *=' "$repo/.miserc.local.toml"; then
+        log "Leaving .miserc.local.toml as is, it already has: $(grep '^env *=' "$repo/.miserc.local.toml")"
+    else
+        echo 'env = ["burken"]' >>"$repo/.miserc.local.toml"
+    fi
+    ;;
+"toaster") ;;
+esac
+
 check-updated() {
     log "Making sure that the system is updated before proceeding... 🧐"
     sudo pacman -Sy
@@ -60,30 +71,6 @@ install-stow() {
     log "Stow is installed, proceeding ✅"
 }
 install-stow
-
-audio() {
-    log "Installing audio"
-    packages=(
-        pipewire       # Audio (and video) router and processor
-        pipewire-pulse # Pipewire replacement for Pulseaudio
-        playerctl      # Media player control for e.g. Spotify
-        wireplumber    # Pipewire session/policy manager (think Pipewire interface)
-    )
-    install-pkg "${packages[@]}"
-
-    case "$host" in
-    "burken")
-        stow pipewire-burken
-        stow wireplumber-burken
-        ;;
-    *)
-        log "Unknown host '$host', not applying any wireplumber config"
-        ;;
-    esac
-
-    systemctl --user enable --now pipewire.service
-    systemctl --user enable --now wireplumber.service
-}
 
 battery-threshold() {
     log "Setting up battery threshold"
@@ -280,7 +267,6 @@ pkg-wireshark() {
     cd "$repo"
 
     if [[ $host == "burken" ]]; then
-        audio
         bluetooth --rfkill-unblock
         chat
         dev-shell
@@ -301,7 +287,6 @@ pkg-wireshark() {
         battery-threshold
         laptop-power-key-config
 
-        audio
         bluetooth
         chat
         dev-shell

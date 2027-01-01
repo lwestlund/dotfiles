@@ -29,6 +29,9 @@
 "pacman:noto-fonts-emoji" = "latest"
 "pacman:openssh" = "latest"
 "pacman:patch" = "latest"
+"pacman:pipewire" = "latest"
+"pacman:pipewire-pulse" = "latest"
+"pacman:playerctl" = "latest" # For media keys.
 "pacman:python" = "latest"
 "pacman:python-pip" = "latest"
 "pacman:python-uv" = "latest"
@@ -44,6 +47,7 @@
 "pacman:unzip" = "latest"
 "pacman:usbutils" = "latest"
 "pacman:wget" = "latest"
+"pacman:wireplumber" = "latest"
 "pacman:zip" = "latest"
 "pacman:zoxide" = "latest"
 "pacman:zsh" = "latest"

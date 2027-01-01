@@ -1,0 +1,5 @@
+# Only for burken. To select it, create .miserc.local.toml next to this file with:
+#   env = ["burken"]
+[dotfiles]
+"~/.config/pipewire" = "pipewire-burken"
+"~/.config/wireplumber" = "wireplumber-burken"
