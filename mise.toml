@@ -26,6 +26,7 @@
 "pacman:neovim" = "latest"
 "pacman:noto-fonts" = "latest"
 "pacman:noto-fonts-emoji" = "latest"
+"pacman:openssh" = "latest"
 "pacman:patch" = "latest"
 "pacman:python" = "latest"
 "pacman:python-pip" = "latest"
@@ -49,6 +50,11 @@
 scope = "user"
 enabled = true
 state = "unchanged" # Needs a graphical session, so let the login start it.
+
+[bootstrap.services."ssh-agent.service"]
+scope = "user"
+enabled = true
+state = "running"
 
 [dotfiles]
 "~/.config/bat" = "bat"

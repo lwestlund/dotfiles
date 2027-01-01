@@ -283,11 +283,6 @@ pkg-networkmanager() {
     install-pkg "${packages[@]}"
 }
 
-pkg-openssh() {
-    install-pkg openssh
-    systemctl --user enable --now ssh-agent.service
-}
-
 pkg-pipewire-libcamera() {
     install-pkg pipewire-libcamera
 }
@@ -346,7 +341,6 @@ work() {
         pkg-emacs
         pkg-hyprland
         pkg-networkmanager
-        pkg-openssh
         pkg-pipewire-libcamera
         pkg-steam
         pkg-spotify
@@ -371,7 +365,6 @@ work() {
         pkg-fprintd
         pkg-hyprland
         pkg-networkmanager --applet
-        pkg-openssh
         pkg-spotify
         pkg-wireshark
         work
