@@ -77,25 +77,6 @@ battery-threshold() {
     sudo stow --target / battery-threshold
 }
 
-bluetooth() {
-    log "Installing Bluetooth"
-    packages=(
-        blueman
-        bluez
-        bluez-utils
-    )
-    install-pkg "${packages[@]}"
-
-    while [[ $# -gt 0 ]]; do
-        case "$1" in
-        --rfkill-unblock)
-            sudo systemctl enable --now rfkill-unblock@bluetooth
-            ;;
-        esac
-        shift 1
-    done
-}
-
 chat() {
     log "Installing chat"
     packages=(
@@ -267,7 +248,6 @@ pkg-wireshark() {
     cd "$repo"
 
     if [[ $host == "burken" ]]; then
-        bluetooth --rfkill-unblock
         chat
         dev-shell
         dev-yaml
@@ -287,7 +267,6 @@ pkg-wireshark() {
         battery-threshold
         laptop-power-key-config
 
-        bluetooth
         chat
         dev-shell
         dev-yaml

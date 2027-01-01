@@ -2,6 +2,8 @@
 "pacman:bat" = "latest"
 "pacman:bind" = "latest" # For dig, used at work.
 "pacman:bitwarden" = "latest"
+"pacman:bluez" = "latest"
+"pacman:bluez-utils" = "latest"
 "pacman:btop" = "latest"
 "pacman:cargo-binstall" = "latest"
 "pacman:direnv" = "latest"
@@ -52,10 +54,22 @@
 "pacman:zoxide" = "latest"
 "pacman:zsh" = "latest"
 
+# Experimental D-Bus interfaces, needed for some devices to report battery levels.
+[bootstrap.files."/etc/bluetooth/main.conf"]
+id = "experimental"
+block = """
+[General]
+Experimental = true
+"""
+
 [bootstrap.services."app-com.mitchellh.ghostty.service"]
 scope = "user"
 enabled = true
 state = "unchanged" # Needs a graphical session, so let the login start it.
+
+[bootstrap.services."bluetooth.service"]
+enabled = true
+state = "running"
 
 [bootstrap.services."ssh-agent.service"]
 scope = "user"

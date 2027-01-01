@@ -1,5 +1,29 @@
 # Only for burken. To select it, create .miserc.local.toml next to this file with:
 #   env = ["burken"]
+
+# Bluetooth can be soft blocked after boot. Unblock it, once the adapter is ready.
+[bootstrap.services."rfkill-unblock@bluetooth.service"]
+enabled = true
+state = "unchanged" # Runs once at boot and exits.
+
+[bootstrap.directories."/etc/systemd/system/rfkill-unblock@bluetooth.service.d"]
+owner = "root"
+group = "root"
+mode = "0755"
+
+[bootstrap.files."/etc/systemd/system/rfkill-unblock@bluetooth.service.d/wait-for-bluetooth.conf"]
+owner = "root"
+group = "root"
+mode = "0644"
+content = """
+[Unit]
+Requires=bluetooth.service
+After=bluetooth.service
+
+[Service]
+ExecStartPre=sleep 2s
+"""
+
 [dotfiles]
 "~/.config/pipewire" = "pipewire-burken"
 "~/.config/wireplumber" = "wireplumber-burken"
