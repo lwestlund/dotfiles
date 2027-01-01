@@ -344,41 +344,6 @@ pkg-zsh() {
     stow zsh
 }
 
-typical() {
-    packages=(
-        aspell
-        aspell-en
-        aspell-sv
-        bash-completion
-        bitwarden
-        btop
-        dust
-        eza
-        fd
-        feh
-        firefox
-        fzf
-        htop
-        just
-        languagetool
-        libreoffice-fresh
-        make
-        man-db
-        man-pages
-        mkinitcpio
-        patch
-        qbittorrent
-        ripgrep
-        rsync
-        unzip
-        usbutils
-        wget
-        zip
-        zoxide # A smarter cd command
-    )
-    install-pkg "${packages[@]}"
-}
-
 work() {
     packages=(
         kubectl
@@ -418,7 +383,6 @@ work() {
         pkg-steam
         pkg-spotify
         pkg-zsh
-        typical
         work
     elif [[ $host == "toaster" ]]; then
         if [[ $(lscpu | grep "Vendor ID") =~ GenuineIntel ]]; then
@@ -446,7 +410,6 @@ work() {
         pkg-spotify
         pkg-wireshark
         pkg-zsh
-        typical
         work
     fi
 )
