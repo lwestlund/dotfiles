@@ -233,12 +233,6 @@ pkg-fprintd() {
     install-pkg fprintd
 }
 
-pkg-ghostty() {
-    install-pkg ghostty
-    stow ghostty
-    systemctl --user enable --now app-com.mitchellh.ghostty.service
-}
-
 pkg-hyprland() {
     packages=(
         hyprland # The thing that we are all here for
@@ -350,7 +344,6 @@ work() {
         pkg-darktable
         pkg-docker
         pkg-emacs
-        pkg-ghostty
         pkg-hyprland
         pkg-networkmanager
         pkg-openssh
@@ -376,7 +369,6 @@ work() {
         pkg-docker
         pkg-emacs
         pkg-fprintd
-        pkg-ghostty
         pkg-hyprland
         pkg-networkmanager --applet
         pkg-openssh

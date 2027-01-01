@@ -9,6 +9,7 @@
 "pacman:fd" = "latest"
 "pacman:firefox" = "latest"
 "pacman:fzf" = "latest"
+"pacman:ghostty" = "latest"
 "pacman:git" = "latest"
 "pacman:git-delta" = "latest"
 "pacman:github-cli" = "latest"
@@ -44,10 +45,16 @@
 "pacman:zoxide" = "latest"
 "pacman:zsh" = "latest"
 
+[bootstrap.services."app-com.mitchellh.ghostty.service"]
+scope = "user"
+enabled = true
+state = "unchanged" # Needs a graphical session, so let the login start it.
+
 [dotfiles]
 "~/.config/bat" = "bat"
 "~/.config/chasm" = "chasm"
 "~/.config/direnv" = "direnv"
+"~/.config/ghostty" = "ghostty"
 "~/.config/git" = "git"
 "~/.config/kitty" = "kitty"
 "~/.config/nvim" = "nvim"
