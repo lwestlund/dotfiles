@@ -13,7 +13,3 @@ if ! zgenom saved; then
     zgenom load zdharma-continuum/fast-syntax-highlighting
     zgenom save
 fi
-
-autoload -Uz compinit && compinit -d $ZGEN_CUSTOM_COMPDUMP
-
-eval "$(zoxide init zsh)"
