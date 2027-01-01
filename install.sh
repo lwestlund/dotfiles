@@ -300,10 +300,6 @@ pkg-steam() {
     install-pkg steam
 }
 
-pkg-spotify() {
-    install-pkg-aur spotify
-}
-
 pkg-wireshark() {
     install-pkg wireshark-qt
     sudo usermod -aG wireshark "$(whoami)"
@@ -343,7 +339,6 @@ work() {
         pkg-networkmanager
         pkg-pipewire-libcamera
         pkg-steam
-        pkg-spotify
         work
     elif [[ $host == "toaster" ]]; then
         if [[ $(lscpu | grep "Vendor ID") =~ GenuineIntel ]]; then
@@ -365,7 +360,6 @@ work() {
         pkg-fprintd
         pkg-hyprland
         pkg-networkmanager --applet
-        pkg-spotify
         pkg-wireshark
         work
     fi
