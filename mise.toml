@@ -70,6 +70,7 @@ state = "running"
 "~/.config/starship.toml" = "starship.toml"
 "~/.config/zsh" = "zsh"
 "~/.zshenv" = "zshenv"
+"~/work/gitconfig_include" = "work/gitconfig_include"
 "~/work/mise.toml" = "work/mise.toml"
 
 [dotfile_groups.claude]
