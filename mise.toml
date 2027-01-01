@@ -1,5 +1,6 @@
 [bootstrap.packages]
 "pacman:bat" = "latest"
+"pacman:bind" = "latest" # For dig, used at work.
 "pacman:bitwarden" = "latest"
 "pacman:btop" = "latest"
 "pacman:cargo-binstall" = "latest"
@@ -69,6 +70,7 @@ state = "running"
 "~/.config/starship.toml" = "starship.toml"
 "~/.config/zsh" = "zsh"
 "~/.zshenv" = "zshenv"
+"~/work/mise.toml" = "work/mise.toml"
 
 [dotfile_groups.claude]
 target = "~/.claude"

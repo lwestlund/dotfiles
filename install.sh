@@ -307,15 +307,11 @@ pkg-wireshark() {
 
 work() {
     packages=(
-        kubectl
-        kubectx
         jq
     )
     install-pkg "${packages[@]}"
 
     packages=(
-        aws-cli-bin
-        aws-session-manager-plugin
         slack-desktop-wayland
     )
     install-pkg-aur "${packages[@]}"

@@ -3,18 +3,9 @@ autoload -Uz compinit && compinit -d $ZGEN_CUSTOM_COMPDUMP
 
 ## Completions that have to be registered after compinit
 eval "$(zoxide init zsh)"
-missing_source_files=()
-source_if_exists() {
-    if [[ -f $1 ]]; then
-        source $1
-    else
-        missing_source_files+=($1)
-    fi
-}
-source_if_exists /usr/bin/aws_zsh_completer.sh # aws-cli-bin
-if [[ -n ${missing_source_files} ]]; then
-    echo "missing source files: ${(j:, :)missing_source_files}"
-fi
+# aws_completer is looked up on each tab press.
+autoload -Uz bashcompinit && bashcompinit
+complete -C aws_completer aws
 
 ## Options
 setopt COMPLETE_IN_WORD     # Complete 'f|<TAB>1' to 'file|1'.

@@ -1,0 +1,8 @@
+# Tools used for work.
+[tools]
+aws-cli = "latest"
+"conda:aws-session-manager-plugin" = "latest"
+kubectl = "latest"
+kubectx = "latest"
+kubens = "latest"
+"conda:postgresql" = "latest" # For the psql executable
