@@ -42,6 +42,7 @@
 "pacman:wget" = "latest"
 "pacman:zip" = "latest"
 "pacman:zoxide" = "latest"
+"pacman:zsh" = "latest"
 
 [dotfiles]
 "~/.config/bat" = "bat"
@@ -51,6 +52,8 @@
 "~/.config/kitty" = "kitty"
 "~/.config/nvim" = "nvim"
 "~/.config/starship.toml" = "starship.toml"
+"~/.config/zsh" = "zsh"
+"~/.zshenv" = "zshenv"
 
 [dotfile_groups.claude]
 target = "~/.claude"

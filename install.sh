@@ -320,12 +320,6 @@ pkg-wireshark() {
     sudo usermod -aG wireshark "$(whoami)"
 }
 
-pkg-zsh() {
-    install-pkg zsh
-    stow zshenv
-    stow zsh
-}
-
 work() {
     packages=(
         kubectl
@@ -363,7 +357,6 @@ work() {
         pkg-pipewire-libcamera
         pkg-steam
         pkg-spotify
-        pkg-zsh
         work
     elif [[ $host == "toaster" ]]; then
         if [[ $(lscpu | grep "Vendor ID") =~ GenuineIntel ]]; then
@@ -389,7 +382,6 @@ work() {
         pkg-openssh
         pkg-spotify
         pkg-wireshark
-        pkg-zsh
         work
     fi
 )
