@@ -105,12 +105,6 @@ dev-yaml() {
     install-pkg yaml-language-server
 }
 
-laptop-power-key-config() {
-    log "Configuring laptop power key"
-    sudo sed -i 's/#HandlePowerKey=poweroff/HandlePowerKey=suspend/' /etc/systemd/logind.conf
-    sudo sed -i 's/#HandlePowerKeyLongPress=ignore/HandlePowerKeyLongPress=poweroff/' /etc/systemd/logind.conf
-}
-
 pkg-alacritty() {
     install-pkg alacritty
     stow alacritty
@@ -156,8 +150,6 @@ pkg-wireshark() {
         pkg-emacs
         pkg-pipewire-libcamera
     elif [[ $host == "toaster" ]]; then
-        laptop-power-key-config
-
         chat
         dev-shell
         dev-yaml

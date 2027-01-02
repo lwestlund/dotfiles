@@ -18,6 +18,23 @@
 "pacman:ttf-liberation" = "latest"
 "pacman:wireplumber" = "latest"
 
+# A short press on the power button suspends, and a long press powers off.
+[bootstrap.directories."/etc/systemd/logind.conf.d"]
+owner = "root"
+group = "root"
+mode = "0755"
+
+[bootstrap.files."/etc/systemd/logind.conf.d/power-key.conf"]
+owner = "root"
+group = "root"
+mode = "0644"
+content = """
+[Login]
+HandlePowerKey=suspend
+HandlePowerKeyLongPress=poweroff
+"""
+on_change = { run = "systemctl reload systemd-logind.service", run_as = "root" }
+
 [bootstrap.services."NetworkManager.service"]
 enabled = true
 state = "running"
