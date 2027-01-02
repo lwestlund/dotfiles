@@ -29,6 +29,9 @@
 "pacman:zoxide" = "latest"
 "pacman:zsh" = "latest"
 
+[bootstrap.user]
+login_shell = "/usr/bin/zsh"
+
 [bootstrap.directories."/etc/pacman.d/hooks"]
 owner = "root"
 group = "root"
