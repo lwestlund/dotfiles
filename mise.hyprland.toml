@@ -7,6 +7,7 @@
 "pacman:qt5-wayland" = "latest"
 "pacman:qt6-wayland" = "latest"
 "pacman:slurp" = "latest"
+"pacman:upower" = "latest" # Battery levels in noctalia.
 "pacman:uwsm" = "latest"
 "pacman:wl-clipboard" = "latest"
 "pacman:xdg-desktop-portal-hyprland" = "latest"
