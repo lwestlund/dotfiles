@@ -152,31 +152,6 @@ pkg-fprintd() {
     install-pkg fprintd
 }
 
-pkg-hyprland() {
-    packages=(
-        hyprland # The thing that we are all here for
-
-        uwsm # How we launch it
-
-        hyprpolkitagent
-        qt5-wayland
-        qt6-wayland
-        xdg-desktop-portal-hyprland
-
-        # Screen shots
-        grim         # Capture
-        slurp        # Capture selection
-        wl-clipboard # Capture to clipboard
-    )
-    install-pkg "${packages[@]}"
-    stow hypr
-    stow hyprdynamicmonitors
-    stow noctalia
-
-    systemctl --user daemon-reload
-    systemctl --user enable --now hyprpolkitagent.service
-}
-
 pkg-pipewire-libcamera() {
     install-pkg pipewire-libcamera
 }
@@ -201,7 +176,6 @@ pkg-wireshark() {
         dev-shell
         dev-yaml
         pkg-emacs
-        pkg-hyprland
         pkg-pipewire-libcamera
     elif [[ $host == "toaster" ]]; then
         if [[ $(lscpu | grep "Vendor ID") =~ GenuineIntel ]]; then
@@ -217,7 +191,6 @@ pkg-wireshark() {
         pkg-brightnessctl
         pkg-emacs
         pkg-fprintd
-        pkg-hyprland
         pkg-wireshark
     fi
 )

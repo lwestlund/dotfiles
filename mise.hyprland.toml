@@ -1,0 +1,21 @@
+[bootstrap.packages]
+"pacman:grim" = "latest" # For the screenshot portal, together with slurp.
+"pacman:hyprland" = "latest"
+"pacman:hyprpolkitagent" = "latest"
+"pacman:hyprshutdown" = "latest"
+"pacman:noctalia" = "latest"
+"pacman:qt5-wayland" = "latest"
+"pacman:qt6-wayland" = "latest"
+"pacman:slurp" = "latest"
+"pacman:uwsm" = "latest"
+"pacman:wl-clipboard" = "latest"
+"pacman:xdg-desktop-portal-hyprland" = "latest"
+
+[bootstrap.services."hyprpolkitagent.service"]
+scope = "user"
+enabled = true
+state = "unchanged" # Needs a graphical session, so let the login start it.
+
+[dotfiles]
+"~/.config/hypr" = "hypr"
+"~/.config/noctalia" = "noctalia"
