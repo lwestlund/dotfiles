@@ -1,4 +1,8 @@
 # Hardware specific setup for toaster.
 
+[bootstrap.packages]
+"pacman:fprintd" = "latest" # Fingerprint reader.
+"pacman:intel-media-driver" = "latest" # Hardware video acceleration.
+
 [dotfiles]
 "~/.config/hyprdynamicmonitors" = "hyprdynamicmonitors" # install-aur.sh installs and enables it.

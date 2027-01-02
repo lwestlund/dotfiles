@@ -110,14 +110,6 @@ dev-yaml() {
     install-pkg yaml-language-server
 }
 
-intel-cpu() {
-    log "Configuring for Intel CPU"
-    packages=(
-        intel-media-driver # For hardware video acceleration on iGPU.
-    )
-    install-pkg "${packages[@]}"
-}
-
 laptop-power-key-config() {
     log "Configuring laptop power key"
     sudo sed -i 's/#HandlePowerKey=poweroff/HandlePowerKey=suspend/' /etc/systemd/logind.conf
@@ -141,10 +133,6 @@ pkg-emacs() {
     stow doom
     [[ -d ~/.config/emacs ]] || git clone --depth 1 https://github.com/doomemacs/doomemacs ~/.config/emacs
     ~/.config/emacs/bin/doom install --no-env
-}
-
-pkg-fprintd() {
-    install-pkg fprintd
 }
 
 pkg-pipewire-libcamera() {
@@ -173,10 +161,6 @@ pkg-wireshark() {
         pkg-emacs
         pkg-pipewire-libcamera
     elif [[ $host == "toaster" ]]; then
-        if [[ $(lscpu | grep "Vendor ID") =~ GenuineIntel ]]; then
-            intel-cpu
-        fi
-
         battery-threshold
         laptop-power-key-config
 
@@ -184,7 +168,6 @@ pkg-wireshark() {
         dev-shell
         dev-yaml
         pkg-emacs
-        pkg-fprintd
         pkg-wireshark
     fi
 )
