@@ -289,6 +289,8 @@ hl.bind(
 hl.bind("SHIFT + Print", hl.dsp.exec_cmd("noctalia msg screenshot-region"))
 hl.bind("CTRL + SHIFT + Print", hl.dsp.exec_cmd("noctalia msg screenshot-fullscreen"))
 
+hl.bind(mainMod .. " + SHIFT + N", hl.dsp.exec_cmd("noctalia msg panel-toggle control-center notifications"))
+
 local MAX_ZOOM = 3
 local MIN_ZOOM = 1
 local ZOOM_TOGGLE_FACTOR = 1.5
