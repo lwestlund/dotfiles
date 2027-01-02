@@ -5,5 +5,16 @@
 "pacman:intel-media-driver" = "latest" # Hardware video acceleration.
 "pacman:intel-ucode" = "latest"
 
+# Keep the battery between 75% and 80% to make it last longer.
+[bootstrap.files."/etc/tmpfiles.d/charge_thresholds.conf"]
+owner = "root"
+group = "root"
+mode = "0644"
+content = """
+w /sys/class/power_supply/BAT0/charge_start_threshold - - - - 75
+w /sys/class/power_supply/BAT0/charge_stop_threshold  - - - - 80
+"""
+on_change = { run = "systemd-tmpfiles --create /etc/tmpfiles.d/charge_thresholds.conf", run_as = "root" }
+
 [dotfiles]
 "~/.config/hyprdynamicmonitors" = "hyprdynamicmonitors" # install-aur.sh installs and enables it.

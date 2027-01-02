@@ -71,11 +71,6 @@ install-stow() {
 }
 install-stow
 
-battery-threshold() {
-    log "Setting up battery threshold"
-    sudo stow --target / battery-threshold
-}
-
 chat() {
     log "Installing chat"
     packages=(
@@ -161,7 +156,6 @@ pkg-wireshark() {
         pkg-emacs
         pkg-pipewire-libcamera
     elif [[ $host == "toaster" ]]; then
-        battery-threshold
         laptop-power-key-config
 
         chat
