@@ -105,3 +105,4 @@ state = "running"
 [settings]
 dotfiles.root = "~/git/dotfiles"
 history.enabled = false
+system_packages.pacman_full_upgrade = true
