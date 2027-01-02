@@ -1,0 +1,19 @@
+[bootstrap.packages]
+"pacman:aspell" = "latest" # Spell checking, with a dictionary for each language.
+"pacman:aspell-en" = "latest"
+"pacman:aspell-sv" = "latest"
+"pacman:emacs-wayland" = "latest"
+"pacman:languagetool" = "latest" # Grammar checking.
+"pacman:ttf-nerd-fonts-symbols-mono" = "latest" # Icons.
+
+# No ref, so that "doom upgrade" decides the version.
+[bootstrap.repos]
+"~/.config/emacs" = { url = "https://github.com/doomemacs/doomemacs", depth = 1 }
+
+[dotfiles]
+"~/.config/doom" = "doom"
+
+[bootstrap.hooks.post-dotfiles]
+description = "Install Doom Emacs"
+# Doom writes init.<version>.el last, so a failed install runs again.
+run = "ls ~/.config/emacs/.local/etc/@/init.*.el >/dev/null 2>&1 || ~/.config/emacs/bin/doom install --no-env"

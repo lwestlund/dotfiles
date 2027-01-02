@@ -110,20 +110,6 @@ pkg-alacritty() {
     stow alacritty
 }
 
-pkg-emacs() {
-    packages=(
-        emacs-wayland
-        fd
-        git
-        git-delta
-        ripgrep
-    )
-    install-pkg "${packages[@]}"
-    stow doom
-    [[ -d ~/.config/emacs ]] || git clone --depth 1 https://github.com/doomemacs/doomemacs ~/.config/emacs
-    ~/.config/emacs/bin/doom install --no-env
-}
-
 pkg-pipewire-libcamera() {
     install-pkg pipewire-libcamera
 }
@@ -142,13 +128,11 @@ pkg-shikane() {
         chat
         dev-shell
         dev-yaml
-        pkg-emacs
         pkg-pipewire-libcamera
     elif [[ $host == "toaster" ]]; then
         chat
         dev-shell
         dev-yaml
-        pkg-emacs
     fi
 )
 
