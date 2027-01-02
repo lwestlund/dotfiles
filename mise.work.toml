@@ -1,5 +1,6 @@
 [bootstrap.packages]
 "pacman:bind" = "latest" # For `dig`.
+"pacman:sshpass" = "latest" # For logging in to CMs.
 
 [dotfiles]
 "~/work/gitconfig_include" = "work/gitconfig_include"
