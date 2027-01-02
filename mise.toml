@@ -1,4 +1,5 @@
 [bootstrap.packages]
+"pacman:avahi" = "latest"
 "pacman:bat" = "latest"
 "pacman:btop" = "latest"
 "pacman:direnv" = "latest"
@@ -15,6 +16,7 @@
 "pacman:man-pages" = "latest"
 "pacman:mkinitcpio" = "latest"
 "pacman:neovim" = "latest"
+"pacman:nss-mdns" = "latest"
 "pacman:openssh" = "latest"
 "pacman:pacman-contrib" = "latest" # For paccache, used by the pacman hook.
 "pacman:patch" = "latest"
@@ -49,7 +51,40 @@ owner = "root"
 group = "root"
 mode = "0644"
 
+# DNS goes through systemd-resolved. Avahi does mDNS (.local names), so turn it off in resolved.
+[bootstrap.directories."/etc/systemd/resolved.conf.d"]
+owner = "root"
+group = "root"
+mode = "0755"
+
+[bootstrap.files."/etc/systemd/resolved.conf.d/mdns.conf"]
+owner = "root"
+group = "root"
+mode = "0644"
+content = """
+[Resolve]
+MulticastDNS=no
+"""
+notify = ["systemd-resolved.service"]
+# [bootstrap.files] can't create links, so make this one here.
+on_change = { run = "ln -sfn /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf", run_as = "root" }
+
+# The Arch default, plus mdns_minimal to look up .local names through Avahi.
+[bootstrap.files."/etc/nsswitch.conf"]
+source = "dns/nsswitch.conf"
+owner = "root"
+group = "root"
+mode = "0644"
+
+[bootstrap.services."avahi-daemon.service"]
+enabled = true
+state = "running"
+
 [bootstrap.services."reflector.timer"]
+enabled = true
+state = "running"
+
+[bootstrap.services."systemd-resolved.service"]
 enabled = true
 state = "running"
 
