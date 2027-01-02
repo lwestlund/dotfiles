@@ -1,6 +1,7 @@
 # Hardware specific setup for burken.
 
 [bootstrap.packages]
+"pacman:amd-ucode" = "latest"
 "pacman:lib32-vulkan-radeon" = { version = "latest", env = ["gaming"] } # Steam needs a 32-bit driver.
 "pacman:vulkan-radeon" = "latest"
 
