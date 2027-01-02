@@ -134,10 +134,6 @@ pkg-brightnessctl() {
     install-pkg brightnessctl
 }
 
-pkg-darktable() {
-    install-pkg darktable
-}
-
 pkg-emacs() {
     packages=(
         emacs-wayland
@@ -212,7 +208,6 @@ pkg-wireshark() {
         chat
         dev-shell
         dev-yaml
-        pkg-darktable
         pkg-emacs
         pkg-hyprland
         pkg-pipewire-libcamera
