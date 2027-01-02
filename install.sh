@@ -135,11 +135,6 @@ pkg-shikane() {
     systemctl --user enable --now shikane.service
 }
 
-pkg-wireshark() {
-    install-pkg wireshark-qt
-    sudo usermod -aG wireshark "$(whoami)"
-}
-
 (
     cd "$repo"
 
@@ -154,7 +149,6 @@ pkg-wireshark() {
         dev-shell
         dev-yaml
         pkg-emacs
-        pkg-wireshark
     fi
 )
 
