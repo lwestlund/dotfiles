@@ -139,16 +139,6 @@ pkg-darktable() {
     install-pkg darktable
 }
 
-pkg-docker() {
-    packages=(
-        docker
-        docker-buildx
-        docker-compose
-    )
-    install-pkg "${packages[@]}"
-    sudo usermod -aG docker "$(whoami)"
-}
-
 pkg-emacs() {
     packages=(
         emacs-wayland
@@ -242,7 +232,6 @@ pkg-wireshark() {
         dev-shell
         dev-yaml
         pkg-darktable
-        pkg-docker
         pkg-emacs
         pkg-hyprland
         pkg-networkmanager
@@ -260,7 +249,6 @@ pkg-wireshark() {
         dev-shell
         dev-yaml
         pkg-brightnessctl
-        pkg-docker
         pkg-emacs
         pkg-fprintd
         pkg-hyprland

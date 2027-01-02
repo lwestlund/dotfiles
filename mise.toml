@@ -7,6 +7,9 @@
 "pacman:btop" = "latest"
 "pacman:cargo-binstall" = "latest"
 "pacman:direnv" = "latest"
+"pacman:docker" = "latest"
+"pacman:docker-buildx" = "latest"
+"pacman:docker-compose" = "latest"
 "pacman:dust" = "latest"
 "pacman:eza" = "latest"
 "pacman:fd" = "latest"
@@ -56,6 +59,13 @@
 "pacman:zoxide" = "latest"
 "pacman:zsh" = "latest"
 
+[bootstrap.groups.docker]
+system = true
+
+[bootstrap.users.love]
+group = "love"
+groups = ["docker"]
+
 # Experimental D-Bus interfaces, needed for some devices to report battery levels.
 [bootstrap.files."/etc/bluetooth/main.conf"]
 id = "experimental"
@@ -87,6 +97,11 @@ enabled = true
 state = "unchanged" # Needs a graphical session, so let the login start it.
 
 [bootstrap.services."bluetooth.service"]
+enabled = true
+state = "running"
+
+# Starts docker.service on the first use of docker.
+[bootstrap.services."docker.socket"]
 enabled = true
 state = "running"
 
