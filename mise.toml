@@ -34,6 +34,30 @@
 [bootstrap.user]
 login_shell = "/usr/bin/zsh"
 
+# This lets us add additional configuration files in /etc/pacman.d/conf.d/.
+# The glob needs to match at least one file, otherwise pacman fails.
+[bootstrap.files."/etc/pacman.conf"]
+phase = "pre-packages"
+id = "conf.d"
+block = "Include = /etc/pacman.d/conf.d/*.conf"
+
+[bootstrap.directories."/etc/pacman.d/conf.d"]
+phase = "pre-packages"
+owner = "root"
+group = "root"
+mode = "0755"
+
+[bootstrap.files."/etc/pacman.d/conf.d/options.conf"]
+phase = "pre-packages"
+owner = "root"
+group = "root"
+mode = "0644"
+content = """
+[options]
+Color
+VerbosePkgLists
+"""
+
 [bootstrap.directories."/etc/pacman.d/hooks"]
 owner = "root"
 group = "root"
