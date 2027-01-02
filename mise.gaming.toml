@@ -1,0 +1,13 @@
+[bootstrap.packages]
+"pacman:steam" = "latest"
+
+# Steam is in multilib. On a new machine, run "mise bootstrap --update" to fetch its package list.
+[bootstrap.files."/etc/pacman.d/conf.d/multilib.conf"]
+phase = "pre-packages"
+owner = "root"
+group = "root"
+mode = "0644"
+content = """
+[multilib]
+Include = /etc/pacman.d/mirrorlist
+"""

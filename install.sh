@@ -190,12 +190,6 @@ pkg-shikane() {
     systemctl --user enable --now shikane.service
 }
 
-pkg-steam() {
-    sudo sed -i '/^#\[multilib\]/,+1 s/^#//' /etc/pacman.conf
-    sudo pacman -Sy
-    install-pkg steam
-}
-
 pkg-wireshark() {
     install-pkg wireshark-qt
     sudo usermod -aG wireshark "$(whoami)"
@@ -211,7 +205,6 @@ pkg-wireshark() {
         pkg-emacs
         pkg-hyprland
         pkg-pipewire-libcamera
-        pkg-steam
     elif [[ $host == "toaster" ]]; then
         if [[ $(lscpu | grep "Vendor ID") =~ GenuineIntel ]]; then
             intel-cpu

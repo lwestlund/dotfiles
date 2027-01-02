@@ -1,5 +1,9 @@
 # Hardware specific setup for burken.
 
+[bootstrap.packages]
+"pacman:lib32-vulkan-radeon" = { version = "latest", env = ["gaming"] } # Steam needs a 32-bit driver.
+"pacman:vulkan-radeon" = "latest"
+
 # Bluetooth can be soft blocked after boot. Unblock it, once the adapter is ready.
 [bootstrap.services."rfkill-unblock@bluetooth.service"]
 enabled = true

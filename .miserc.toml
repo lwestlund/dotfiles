@@ -4,5 +4,5 @@
 # A host selects its set with a .miserc.local.toml next to this file, for example:
 #   env = ["burken"]
 [env_sets]
-burken = ["graphical", "bluetooth", "dev", "docker", "work", "photo", "burken"]
+burken = ["graphical", "bluetooth", "dev", "docker", "work", "photo", "gaming", "burken"]
 toaster = ["graphical", "bluetooth", "dev", "docker", "work", "toaster"]
