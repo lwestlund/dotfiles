@@ -174,8 +174,6 @@ pkg-hyprland() {
     stow noctalia
 
     systemctl --user daemon-reload
-    systemctl --user enable --now hypridle.service
-    systemctl --user enable --now hyprpaper.service
     systemctl --user enable --now hyprpolkitagent.service
 }
 
