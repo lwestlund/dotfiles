@@ -274,15 +274,15 @@ hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = tr
 hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
 
--- Monitor brightness, requires brightnessctl
+-- Monitor brightness
 hl.bind(
   "XF86MonBrightnessUp",
-  hl.dsp.exec_cmd("brightnessctl --min-value=2 set 10%+"),
+  hl.dsp.exec_cmd("noctalia msg brightness-up 10%"),
   { locked = true, repeating = true }
 )
 hl.bind(
   "XF86MonBrightnessDown",
-  hl.dsp.exec_cmd("brightnessctl --min-value=2 set 10%-"),
+  hl.dsp.exec_cmd("noctalia msg brightness-down 10%"),
   { locked = true, repeating = true }
 )
 

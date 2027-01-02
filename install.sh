@@ -124,14 +124,9 @@ laptop-power-key-config() {
     sudo sed -i 's/#HandlePowerKeyLongPress=ignore/HandlePowerKeyLongPress=poweroff/' /etc/systemd/logind.conf
 }
 
-
 pkg-alacritty() {
     install-pkg alacritty
     stow alacritty
-}
-
-pkg-brightnessctl() {
-    install-pkg brightnessctl
 }
 
 pkg-emacs() {
@@ -188,7 +183,6 @@ pkg-wireshark() {
         chat
         dev-shell
         dev-yaml
-        pkg-brightnessctl
         pkg-emacs
         pkg-fprintd
         pkg-wireshark

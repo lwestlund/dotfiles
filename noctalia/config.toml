@@ -23,6 +23,9 @@ end = [
 [battery.device."/org/freedesktop/UPower/devices/battery_hidpp_battery_0"]
 warning_threshold = 20
 
+[brightness]
+minimum_brightness = 0.01 # Never let the screen go completely dark.
+
 [desktop_widgets]
 enabled = false
 schema_version = 2
