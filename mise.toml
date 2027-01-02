@@ -30,6 +30,7 @@
 "pacman:noto-fonts" = "latest"
 "pacman:noto-fonts-emoji" = "latest"
 "pacman:openssh" = "latest"
+"pacman:pacman-contrib" = "latest" # For paccache, used by the pacman hook.
 "pacman:patch" = "latest"
 "pacman:pipewire" = "latest"
 "pacman:pipewire-pulse" = "latest"
@@ -38,6 +39,7 @@
 "pacman:python-pip" = "latest"
 "pacman:python-uv" = "latest"
 "pacman:qbittorrent" = "latest"
+"pacman:reflector" = "latest"
 "pacman:ripgrep" = "latest"
 "pacman:rsync" = "latest"
 "pacman:rustup" = "latest"
@@ -62,12 +64,33 @@ block = """
 Experimental = true
 """
 
+[bootstrap.directories."/etc/pacman.d/hooks"]
+owner = "root"
+group = "root"
+mode = "0755"
+
+[bootstrap.files."/etc/pacman.d/hooks/cache-cleanup.hook"]
+source = "pacman/cache-cleanup.hook"
+owner = "root"
+group = "root"
+mode = "0644"
+
+[bootstrap.files."/etc/xdg/reflector/reflector.conf"]
+source = "pacman/reflector.conf"
+owner = "root"
+group = "root"
+mode = "0644"
+
 [bootstrap.services."app-com.mitchellh.ghostty.service"]
 scope = "user"
 enabled = true
 state = "unchanged" # Needs a graphical session, so let the login start it.
 
 [bootstrap.services."bluetooth.service"]
+enabled = true
+state = "running"
+
+[bootstrap.services."reflector.timer"]
 enabled = true
 state = "running"
 

@@ -125,16 +125,6 @@ laptop-power-key-config() {
     sudo sed -i 's/#HandlePowerKeyLongPress=ignore/HandlePowerKeyLongPress=poweroff/' /etc/systemd/logind.conf
 }
 
-pacman-extra() {
-    log "Setting up pacman extras"
-    packages=(
-        pacman-contrib # Extra pacman things, like paccache
-        reflector
-    )
-    install-pkg "${packages[@]}"
-    sudo systemctl enable --now reflector.timer
-    sudo stow --target / pacman
-}
 
 pkg-alacritty() {
     install-pkg alacritty
@@ -251,7 +241,6 @@ pkg-wireshark() {
         chat
         dev-shell
         dev-yaml
-        pacman-extra
         pkg-darktable
         pkg-docker
         pkg-emacs
@@ -270,7 +259,6 @@ pkg-wireshark() {
         chat
         dev-shell
         dev-yaml
-        pacman-extra
         pkg-brightnessctl
         pkg-docker
         pkg-emacs
