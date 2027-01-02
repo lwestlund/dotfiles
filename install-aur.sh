@@ -26,3 +26,8 @@ case "$(hostnamectl hostname)" in
     ;;
 esac
 paru -S --needed "${packages[@]}"
+
+# Not in mise, which fails on a service that isn't installed yet.
+if [[ " ${packages[*]} " == *" hyprdynamicmonitors-bin "* ]]; then
+    systemctl --user enable hyprdynamicmonitors.service # Starts at the next login.
+fi
