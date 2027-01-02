@@ -183,24 +183,6 @@ pkg-hyprland() {
     systemctl --user enable --now hyprpolkitagent.service
 }
 
-pkg-networkmanager() {
-    packages=(
-        networkmanager
-    )
-    while [[ $# -gt 0 ]]; do
-        case "$1" in
-        --applet)
-            packages+=(network-manager-applet)
-            ;;
-        --vpn)
-            packages+=(networkmanager-openvpn)
-            ;;
-        esac
-        shift 1
-    done
-    install-pkg "${packages[@]}"
-}
-
 pkg-pipewire-libcamera() {
     install-pkg pipewire-libcamera
 }
@@ -233,7 +215,6 @@ pkg-wireshark() {
         pkg-darktable
         pkg-emacs
         pkg-hyprland
-        pkg-networkmanager
         pkg-pipewire-libcamera
         pkg-steam
     elif [[ $host == "toaster" ]]; then
@@ -251,7 +232,6 @@ pkg-wireshark() {
         pkg-emacs
         pkg-fprintd
         pkg-hyprland
-        pkg-networkmanager --applet
         pkg-wireshark
     fi
 )

@@ -5,6 +5,7 @@
 "pacman:inter-font" = "latest"
 "pacman:kitty" = "latest"
 "pacman:libreoffice-fresh" = "latest"
+"pacman:networkmanager" = "latest"
 "pacman:noto-fonts" = "latest"
 "pacman:noto-fonts-emoji" = "latest"
 "pacman:pipewire" = "latest"
@@ -15,6 +16,10 @@
 "pacman:ttf-jetbrains-mono-nerd" = "latest"
 "pacman:ttf-liberation" = "latest"
 "pacman:wireplumber" = "latest"
+
+[bootstrap.services."NetworkManager.service"]
+enabled = true
+state = "running"
 
 [bootstrap.services."app-com.mitchellh.ghostty.service"]
 scope = "user"
