@@ -1,5 +1,4 @@
-# Only for burken. To select it, create .miserc.local.toml next to this file with:
-#   env = ["burken"]
+# Hardware specific setup for burken.
 
 # Bluetooth can be soft blocked after boot. Unblock it, once the adapter is ready.
 [bootstrap.services."rfkill-unblock@bluetooth.service"]

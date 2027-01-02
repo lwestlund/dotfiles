@@ -1,0 +1,15 @@
+[bootstrap.packages]
+"pacman:bluez" = "latest"
+"pacman:bluez-utils" = "latest"
+
+# Experimental D-Bus interfaces, needed for some devices to report battery levels.
+[bootstrap.files."/etc/bluetooth/main.conf"]
+id = "experimental"
+block = """
+[General]
+Experimental = true
+"""
+
+[bootstrap.services."bluetooth.service"]
+enabled = true
+state = "running"

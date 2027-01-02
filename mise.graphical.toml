@@ -1,0 +1,27 @@
+[bootstrap.packages]
+"pacman:bitwarden" = "latest"
+"pacman:firefox" = "latest"
+"pacman:ghostty" = "latest"
+"pacman:inter-font" = "latest"
+"pacman:kitty" = "latest"
+"pacman:libreoffice-fresh" = "latest"
+"pacman:noto-fonts" = "latest"
+"pacman:noto-fonts-emoji" = "latest"
+"pacman:pipewire" = "latest"
+"pacman:pipewire-pulse" = "latest"
+"pacman:playerctl" = "latest"
+"pacman:qbittorrent" = "latest"
+"pacman:spotify-launcher" = "latest"
+"pacman:ttf-jetbrains-mono-nerd" = "latest"
+"pacman:ttf-liberation" = "latest"
+"pacman:wireplumber" = "latest"
+
+[bootstrap.services."app-com.mitchellh.ghostty.service"]
+scope = "user"
+enabled = true
+state = "unchanged" # Needs a graphical session, so let the login start it.
+
+[dotfiles]
+"~/.config/ghostty" = "ghostty"
+"~/.config/kitty" = "kitty"
+"~/.config/spotify-launcher.conf" = "spotify-launcher.conf"

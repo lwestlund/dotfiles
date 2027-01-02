@@ -1,5 +1,5 @@
 # Dynamically generated for laptop depending on connected displays.
 hypr/dot-config/hypr/monitors.lua
 
-# Selects mise.<hostname>.toml, see that file.
+# Selects the set of mise configs for this host, see .miserc.toml.
 .miserc.local.toml

@@ -1,0 +1,8 @@
+# What each host gets on top of mise.toml. "docker" is mise.docker.toml, and so on.
+# This is called "environment" in mise, and one <env> corresponds to one mise.<env>.toml.
+#
+# A host selects its set with a .miserc.local.toml next to this file, for example:
+#   env = ["burken"]
+[env_sets]
+burken = ["graphical", "bluetooth", "dev", "docker", "work", "burken"]
+toaster = ["graphical", "bluetooth", "dev", "docker", "work", "toaster"]

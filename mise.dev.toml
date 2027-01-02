@@ -1,0 +1,35 @@
+[bootstrap.packages]
+"pacman:cargo-binstall" = "latest"
+"pacman:github-cli" = "latest"
+"pacman:just" = "latest"
+"pacman:python" = "latest"
+"pacman:python-pip" = "latest"
+"pacman:python-uv" = "latest"
+"pacman:rustup" = "latest"
+"pacman:sccache" = "latest"
+
+[dotfiles]
+"~/.config/chasm" = "chasm"
+
+[dotfile_groups.claude]
+target = "~/.claude"
+mode = "symlink-each"
+
+[tasks.bootstrap]
+raw = true
+run = '''
+#!/usr/bin/env bash
+set -eou pipefail
+
+gh auth status >/dev/null 2>&1 || gh auth login
+
+gh extension list | grep -q 'github/gh-stack' ||
+    gh extension install github/gh-stack
+
+[[ -d ~/.claude/skills/gh-stack ]] ||
+    gh skill install github/gh-stack gh-stack --agent claude-code --scope user
+
+# Chasm is not available in any installer and also updates itself once installed.
+[[ -x ~/.local/lib/chasm/chasm ]] ||
+    curl -fsSL https://raw.githubusercontent.com/raine/chasm/main/install.sh | bash
+'''

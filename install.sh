@@ -32,14 +32,13 @@ log() {
 }
 
 case "$host" in
-"burken")
+"burken" | "toaster")
     if grep -qs '^env *=' "$repo/.miserc.local.toml"; then
         log "Leaving .miserc.local.toml as is, it already has: $(grep '^env *=' "$repo/.miserc.local.toml")"
     else
-        echo 'env = ["burken"]' >>"$repo/.miserc.local.toml"
+        echo "env = [\"$host\"]" >>"$repo/.miserc.local.toml"
     fi
     ;;
-"toaster") ;;
 esac
 
 check-updated() {

@@ -1,78 +1,33 @@
 [bootstrap.packages]
 "pacman:bat" = "latest"
-"pacman:bind" = "latest" # For dig, used at work.
-"pacman:bitwarden" = "latest"
-"pacman:bluez" = "latest"
-"pacman:bluez-utils" = "latest"
 "pacman:btop" = "latest"
-"pacman:cargo-binstall" = "latest"
 "pacman:direnv" = "latest"
-"pacman:docker" = "latest"
-"pacman:docker-buildx" = "latest"
-"pacman:docker-compose" = "latest"
 "pacman:dust" = "latest"
 "pacman:eza" = "latest"
 "pacman:fd" = "latest"
-"pacman:firefox" = "latest"
 "pacman:fzf" = "latest"
-"pacman:ghostty" = "latest"
 "pacman:git" = "latest"
 "pacman:git-delta" = "latest"
-"pacman:github-cli" = "latest"
 "pacman:htop" = "latest"
-"pacman:inter-font" = "latest"
 "pacman:jq" = "latest"
-"pacman:just" = "latest"
-"pacman:kitty" = "latest"
-"pacman:libreoffice-fresh" = "latest"
 "pacman:make" = "latest"
 "pacman:man-db" = "latest"
 "pacman:man-pages" = "latest"
 "pacman:mkinitcpio" = "latest"
 "pacman:neovim" = "latest"
-"pacman:noto-fonts" = "latest"
-"pacman:noto-fonts-emoji" = "latest"
 "pacman:openssh" = "latest"
 "pacman:pacman-contrib" = "latest" # For paccache, used by the pacman hook.
 "pacman:patch" = "latest"
-"pacman:pipewire" = "latest"
-"pacman:pipewire-pulse" = "latest"
-"pacman:playerctl" = "latest" # For media keys.
-"pacman:python" = "latest"
-"pacman:python-pip" = "latest"
-"pacman:python-uv" = "latest"
-"pacman:qbittorrent" = "latest"
 "pacman:reflector" = "latest"
 "pacman:ripgrep" = "latest"
 "pacman:rsync" = "latest"
-"pacman:rustup" = "latest"
-"pacman:sccache" = "latest"
-"pacman:spotify-launcher" = "latest"
 "pacman:starship" = "latest"
-"pacman:ttf-jetbrains-mono-nerd" = "latest"
-"pacman:ttf-liberation" = "latest"
 "pacman:unzip" = "latest"
 "pacman:usbutils" = "latest"
 "pacman:wget" = "latest"
-"pacman:wireplumber" = "latest"
 "pacman:zip" = "latest"
 "pacman:zoxide" = "latest"
 "pacman:zsh" = "latest"
-
-[bootstrap.groups.docker]
-system = true
-
-[bootstrap.users.love]
-group = "love"
-groups = ["docker"]
-
-# Experimental D-Bus interfaces, needed for some devices to report battery levels.
-[bootstrap.files."/etc/bluetooth/main.conf"]
-id = "experimental"
-block = """
-[General]
-Experimental = true
-"""
 
 [bootstrap.directories."/etc/pacman.d/hooks"]
 owner = "root"
@@ -91,20 +46,6 @@ owner = "root"
 group = "root"
 mode = "0644"
 
-[bootstrap.services."app-com.mitchellh.ghostty.service"]
-scope = "user"
-enabled = true
-state = "unchanged" # Needs a graphical session, so let the login start it.
-
-[bootstrap.services."bluetooth.service"]
-enabled = true
-state = "running"
-
-# Starts docker.service on the first use of docker.
-[bootstrap.services."docker.socket"]
-enabled = true
-state = "running"
-
 [bootstrap.services."reflector.timer"]
 enabled = true
 state = "running"
@@ -116,41 +57,12 @@ state = "running"
 
 [dotfiles]
 "~/.config/bat" = "bat"
-"~/.config/chasm" = "chasm"
 "~/.config/direnv" = "direnv"
-"~/.config/ghostty" = "ghostty"
 "~/.config/git" = "git"
-"~/.config/kitty" = "kitty"
 "~/.config/nvim" = "nvim"
-"~/.config/spotify-launcher.conf" = "spotify-launcher.conf"
 "~/.config/starship.toml" = "starship.toml"
 "~/.config/zsh" = "zsh"
 "~/.zshenv" = "zshenv"
-"~/work/gitconfig_include" = "work/gitconfig_include"
-"~/work/mise.toml" = "work/mise.toml"
-
-[dotfile_groups.claude]
-target = "~/.claude"
-mode = "symlink-each"
-
-[tasks.bootstrap]
-raw = true
-run = '''
-#!/usr/bin/env bash
-set -eou pipefail
-
-gh auth status >/dev/null 2>&1 || gh auth login
-
-gh extension list | grep -q 'github/gh-stack' ||
-    gh extension install github/gh-stack
-
-[[ -d ~/.claude/skills/gh-stack ]] ||
-    gh skill install github/gh-stack gh-stack --agent claude-code --scope user
-
-# Chasm is not available in any installer and also updates itself once installed.
-[[ -x ~/.local/lib/chasm/chasm ]] ||
-    curl -fsSL https://raw.githubusercontent.com/raine/chasm/main/install.sh | bash
-'''
 
 [settings]
 dotfiles.root = "~/git/dotfiles"

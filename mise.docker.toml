@@ -1,0 +1,16 @@
+[bootstrap.packages]
+"pacman:docker" = "latest"
+"pacman:docker-buildx" = "latest"
+"pacman:docker-compose" = "latest"
+
+[bootstrap.groups.docker]
+system = true
+
+[bootstrap.users.love]
+group = "love"
+groups = ["docker"]
+
+# Starts docker.service on the first use of docker.
+[bootstrap.services."docker.socket"]
+enabled = true
+state = "running"

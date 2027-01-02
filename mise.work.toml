@@ -1,0 +1,6 @@
+[bootstrap.packages]
+"pacman:bind" = "latest" # For `dig`.
+
+[dotfiles]
+"~/work/gitconfig_include" = "work/gitconfig_include"
+"~/work/mise.toml" = "work/mise.toml"
