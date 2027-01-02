@@ -289,9 +289,6 @@ hl.bind(
 hl.bind("SHIFT + Print", hl.dsp.exec_cmd("noctalia msg screenshot-region"))
 hl.bind("CTRL + SHIFT + Print", hl.dsp.exec_cmd("noctalia msg screenshot-fullscreen"))
 
-hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("systemctl --user restart waybar.service"))
-hl.bind(mainMod .. " + SHIFT + N", hl.dsp.exec_cmd("swaync-client --toggle-panel"))
-
 local MAX_ZOOM = 3
 local MIN_ZOOM = 1
 local ZOOM_TOGGLE_FACTOR = 1.5
